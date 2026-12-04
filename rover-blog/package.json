@@ -1,0 +1,13 @@
+{
+  "name": "rover-mk1-private-blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blog privado do Rover Mk-I para deploy no Render",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}

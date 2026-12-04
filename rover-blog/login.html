@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Acesso restrito ao diário de bordo Rover Mk-I.">
+  <title>Login | Rover Mk-I</title>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/login.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/login.html">
+        <strong>Rover Mk-I</strong>
+        <span>DIÁRIO DE BORDO // ACESSO RESTRITO</span>
+      </a>
+    </div>
+  </header>
+  <main class="site-main" style="max-width:560px">
+    <section class="panel">
+      <div class="eyebrow">Autenticação // sessão privada</div>
+      <h1 style="margin:8px 0 16px;color:var(--orange);font-family:var(--font-display);text-transform:uppercase">Entrar no diário</h1>
+      <form id="login-form" class="editor-form">
+        <label for="email">E-mail
+          <input id="email" name="email" class="field" type="email" autocomplete="username" required maxlength="254">
+        </label>
+        <label for="password">Senha
+          <input id="password" name="password" class="field" type="password" autocomplete="current-password" required maxlength="256">
+        </label>
+        <button id="login-submit" class="primary" type="submit">Entrar</button>
+      </form>
+      <p id="login-notice" class="notice" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="site-footer">ROVER MK-I // ACESSO PRIVADO</footer>
+</body>
+</html>

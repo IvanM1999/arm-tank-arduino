@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estúdio autenticado para editar e publicar artigos do Rover Mk-I.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="blog-api" content="static">
+  <title>Estúdio de Edição | Rover Mk-I</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/default-posts.js"></script>
+  <script defer src="assets/site.js"></script>
+  <script defer src="assets/studio.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <strong>Rover Mk-I</strong>
+        <span id="studio-mode">ESTÚDIO DE EDIÇÃO // ACESSO RESTRITO</span>
+      </a>
+      <nav class="header-links" aria-label="Navegação principal">
+        <a href="index.html">Ver blog ↗</a>
+        <button type="button" id="logout" hidden>Encerrar sessão</button>
+      </nav>
+    </div>
+  </header>
+  <main class="site-main studio-main">
+    <div class="studio-intro">
+      <div id="studio-eyebrow" class="eyebrow">Painel de edição // sessão protegida</div>
+      <h1>Estúdio do diário de bordo</h1>
+      <p id="studio-description" class="muted">Crie e revise artigos; as alterações são salvas conforme o modo de execução.</p>
+    </div>
+
+    <div class="studio-grid">
+      <aside class="panel" aria-label="Artigos">
+        <h2>Artigos</h2>
+        <div class="post-tools">
+          <button type="button" class="primary" id="new-post">+ Novo artigo</button>
+        </div>
+        <div id="manage-list" class="manage-list"></div>
+      </aside>
+
+      <section class="panel">
+        <h2>Editor</h2>
+        <form id="post-form" class="editor-form">
+          <label for="post-title">Título
+            <input id="post-title" class="field" required maxlength="120" placeholder="Título do artigo">
+          </label>
+          <div class="form-row">
+            <label for="post-category-input">Categoria
+              <input id="post-category-input" class="field" required maxlength="40" placeholder="Projeto, Materiais...">
+            </label>
+            <label for="post-status">Visibilidade
+              <select id="post-status" class="field">
+                <option value="draft">Rascunho (privado)</option>
+                <option value="published">Publicado</option>
+              </select>
+            </label>
+          </div>
+          <label for="post-excerpt">Resumo
+            <textarea id="post-excerpt" class="field" rows="2" required maxlength="240" placeholder="Uma breve apresentação do artigo"></textarea>
+          </label>
+          <label for="post-body-input">Conteúdo
+            <textarea id="post-body-input" class="field" required placeholder="# Título de seção&#10;Texto do artigo..."></textarea>
+          </label>
+          <p class="help">Formatação: # seção, ## subseção, - item, &gt; citação, **negrito**, *itálico*, `código` e [link](https://exemplo.com).</p>
+          <div class="editor-actions">
+            <button type="submit" class="primary" id="save-post">Salvar artigo</button>
+            <button type="button" id="delete-post" class="danger">Excluir</button>
+          </div>
+        </form>
+        <p id="studio-notice" class="notice" role="status" aria-live="polite"></p>
+
+        <section class="panel preview-panel" aria-label="Pré-visualização">
+          <h2>Pré-visualização</h2>
+          <article class="post-card">
+            <div class="post-meta"><span id="preview-category" class="post-category">Categoria</span><time id="preview-date"></time></div>
+            <h2 id="preview-title">Título do artigo</h2>
+            <p id="preview-excerpt" class="post-excerpt"></p>
+            <div id="preview-body" class="post-body"></div>
+          </article>
+        </section>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:18px">
+      <h2>Backup e publicação</h2>
+      <div class="backup-actions">
+        <button type="button" id="export-site" class="primary">Baixar site publicado (index.html)</button>
+        <button type="button" id="export-backup">Exportar backup JSON</button>
+        <button type="button" id="import-backup">Importar backup JSON</button>
+        <input type="file" id="backup-file" class="file-input" accept=".json,application/json">
+      </div>
+      <p id="studio-note" class="studio-note">No Render, salvar um artigo marcado como publicado atualiza o blog. Use backups JSON para guardar uma cópia dos artigos.</p>
+    </section>
+  </main>
+  <footer id="studio-footer" class="site-footer">ROVER MK-I // ESTÚDIO DE EDIÇÃO</footer>
+</body>
+</html>

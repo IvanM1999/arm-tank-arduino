@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/posts.json
+data/posts.json.*.tmp
+npm-debug.log*
