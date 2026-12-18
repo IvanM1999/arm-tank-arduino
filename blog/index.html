@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LCARS // Sistema de Teleoperação - Robô Dual-Bus</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --orange: #ff9900;
+      --amber: #ffcc66;
+      --blue: #99ccff;
+      --purple: #cc99cc;
+      --red: #cc4444;
+      --text: #ffcc99;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .lcars-frame {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    /* Barra lateral estilo Enterprise */
+    .sidebar { display: flex; flex-direction: column; gap: 8px; }
+    .cap-top {
+      background: var(--orange);
+      height: 70px;
+      border-top-left-radius: 40px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px 12px;
+      color: #000;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .side-btn {
+      background: var(--blue);
+      color: #000;
+      font-weight: bold;
+      padding: 10px 12px;
+      text-align: right;
+      text-decoration: none;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+    }
+    .side-btn.alt { background: var(--purple); }
+    .side-btn.warn { background: var(--amber); }
+    .side-bar-fill { background: var(--orange); flex-grow: 1; min-height: 40px; }
+    .cap-bottom {
+      background: var(--purple);
+      height: 45px;
+      border-bottom-left-radius: 40px;
+    }
+    /* Conteúdo principal */
+    .header-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .header-title {
+      color: var(--orange);
+      font-size: 28px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .header-line {
+      height: 22px;
+      background: var(--orange);
+      flex-grow: 1;
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+    .panel {
+      border-left: 8px solid var(--amber);
+      padding: 10px 16px;
+      margin-bottom: 20px;
+      background: #0d0d12;
+    }
+    .panel h3 {
+      color: var(--blue);
+      margin-top: 0;
+      border-bottom: 2px solid var(--purple);
+      padding-bottom: 4px;
+    }
+    pre {
+      background: #050508;
+      border: 1px solid var(--orange);
+      color: #00ffaa;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 12px;
+      text-transform: none;
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .photo-slot {
+      border: 2px dashed var(--purple);
+      border-radius: 12px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--purple);
+      font-size: 12px;
+      padding: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #000;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+    }
+    .warn-box {
+      border: 2px solid var(--red);
+      background: #1a0808;
+      color: #ff9999;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    ul { text-transform: none; line-height: 1.6; }
+    @media (max-width: 700px) {
+      .lcars-frame { grid-template-columns: 1fr; }
+      .cap-top, .cap-bottom, .side-bar-fill { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="lcars-frame">
+  <div class="sidebar">
+    <div class="cap-top">LCARS 47</div>
+    <a class="side-btn" href="#visao">01 VISÃO GERAL</a>
+    <a class="side-btn alt" href="#energia">02 ENERGIA</a>
+    <a class="side-btn warn" href="#ascii">03 ESQUEMA ASCII</a>
+    <a class="side-btn" href="#roadmap">04 EVOLUÇÃO</a>
+    <a class="side-btn alt" href="#fotos">05 REGISTRO FOTO</a>
+    <div class="side-bar-fill"></div>
+    <div class="cap-bottom"></div>
+  </div>
+
+  <div class="main">
+    <div class="header-bar">
+      <div class="header-title">PROJETO ROBÔ // DUAL-BUS</div>
+      <div class="header-line"></div>
+    </div>
+
+    <div class="panel" id="visao">
+      <h3>01 // ESPECIFICAÇÃO DE HARDWARE</h3>
+      <ul>
+        <li><span class="badge">MCU 1</span> <strong>ESP32-C3 Mini:</strong> Interface Wi-Fi (Porta 80), HTML LCARS e Bluetooth BLE.</li>
+        <li><span class="badge">MCU 2</span> <strong>Arduino Pro Mini:</strong> Controle de tempo real dos motores e Watchdog de segurança.</li>
+        <li><span class="badge">DRIVER</span> <strong>Módulo MX1508:</strong> Dupla Ponte H (2-10V, até 1.5A por canal).</li>
+        <li><span class="badge">ATUADORES</span> <strong>2x Motores DC (2 fios):</strong> Operação máxima até 8V.</li>
+        <li><span class="badge">PROTOCOLO</span> <strong>Redundância Ativa:</strong> UART (Principal) com Failover automático para I2C (0x08).</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="energia">
+      <h3>02 // SISTEMA DE ENERGIA</h3>
+      <div class="warn-box">
+        <strong>ALERTA CRÍTICO:</strong> NÃO UTILIZE a bateria selada de 12V diretamente no MX1508 (limite de 10V) ou nos motores (limite de 8V).
+      </div>
+      <ul>
+        <li><strong>Fonte Recomendada:</strong> Pack 18650 <strong>2S1P</strong> (7.4V nominal / 8.4V carga máxima).</li>
+        <li><strong>Dica de Proteção:</strong> Limite o PWM máximo no Arduino em <code>230</code> (de 255) para compensar o pico de 8.4V da bateria cheia.</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="ascii">
+      <h3>03 // DIAGRAMA DE LIGAÇÕES (ASCII)</h3>
+      <pre>
+[18650 2S1P - 7.4V] (+) ------------> MX1508 (+) e Regulador 5V/3.3V
+                    (-) ------------> GND COMUM (MX1508 + Pro Mini + ESP32)
+
+ESP32-C3 Mini                      Arduino Pro Mini
+GPIO 21 (TX)  ------------------>  D10 (SoftwareSerial RX)
+GPIO 20 (RX)  <---[Divisor 5V]*--  D11 (SoftwareSerial TX)
+GPIO 8  (SDA) <----------------->  A4  (I2C SDA)
+GPIO 9  (SCL) <----------------->  A5  (I2C SCL)
+
+Arduino Pro Mini                   MX1508 (Ponte H)
+D3 (PWM) ----------------------->  IN1  --> OUT1/OUT2 [Motor Esquerdo 8V]
+D5 (PWM) ----------------------->  IN2
+D6 (PWM) ----------------------->  IN3  --> OUT3/OUT4 [Motor Direito 8V]
+D9 (PWM) ----------------------->  IN4
+      </pre>
+    </div>
+
+    <div class="panel" id="roadmap">
+      <h3>04 // ROTEIRO DE CONSTRUÇÃO (DO ZERO AO AVANÇADO)</h3>
+      <ul>
+        <li><strong>FASE 1 (Base Analógica):</strong> Ligar apenas o Arduino Pro Mini + MX1508 + 2 motores + Joystick analógico (ou potenciômetro) nos pinos <code>A0/A1</code> para validar sentido de giro e PWM.</li>
+        <li><strong>FASE 2 (Wi-Fi + Redundância):</strong> Integrar o ESP32-C3 Mini via UART (57600 bps) e I2C (0x08). Ativar servidor HTTP na porta 80 (<code>http://192.168.4.1</code>).</li>
+        <li><strong>FASE 3 (Bluetooth / Gamepads):</strong> Conectar <strong>DualShock 4 (DS4)</strong> via Bluetooth e/ou controle USB retrô estilo <strong>Super Nintendo</strong> no computador via Gamepad API.</li>
+      </ul>
+    </div>
+
+    <div class="panel" id="fotos">
+      <h3>05 // REGISTRO VISUAL (ESPAÇO PARA FOTOS)</h3>
+      <div class="photo-grid">
+        <div class="photo-slot">[ FOTO 01: MONTAGEM DO CHASSI E MOTORES ]</div>
+        <div class="photo-slot">[ FOTO 02: SOLDA E LIGAÇÕES DO MX1508 ]</div>
+        <div class="photo-slot">[ FOTO 03: BARRAMENTO ESP32-C3 + PRO MINI ]</div>
+        <div class="photo-slot">[ FOTO 04: TESTE COM PACK 18650 2S1P ]</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
